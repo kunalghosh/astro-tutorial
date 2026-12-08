@@ -1,12 +1,61 @@
-<body>
-    <a href="/">Home</a>
-    <a href="/about">About</a>
-    <a href="/blog">Blog</a>
+---
+import '../styles/global.css'
+
+const pageTitle = "About Me"
+
+const identity = {
+    firstName: "Kunal",
+    country: "Finland",
+    occupation: "Data Scientist & ML Researcher",
+    hobbies: ["electronics", "running", "DJ"]
+};
+
+const skills = ["Machine learning", "AWS", "Python", "Web Dev / Astro",  "PCB Design"];
+
+const skillColor = "crimson";
+const fontWeight = "bold";
+const textCase = "uppercase"
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pageTitle}</title>
+    <style define:vars={{skillColor, fontWeight, textCase}}>
+        h1 {
+            color: purple;
+            font-size: 4rem;
+        }
+        .skill {
+            color: var(--skillColor);
+            font-weight: var(--fontWeight);
+            text-transform: var(--textCase);
+        }
+    </style>
+    <body>
+        <a href="/">Home </a>
+        <a href="/about">{pageTitle} </a>
+        <a href="/blog">Blog </a>
 
 
 
-    <h1>About Me</h1>
-    <h2>... Learning Astro</h2>
-    <p>Learning is a process 🧘‍♂️</p>
-    <p>Working through the astro docs.</p>
-</body>
+        <h1>{pageTitle}</h1>
+        <h2>... Learning Astro</h2>
+        <p>Learning is a process 🧘‍♂️</p>
+        <p>Working through the astro docs.</p>
+
+        <p>Here are a few facts about me:</p>
+        <ul>
+            <li>My name is {identity.firstName}.</li>
+            <li>I live in {identity.country} and I work as a {identity.occupation}</li>
+            {identity.hobbies.length >= 1 &&
+                <li>Some of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}</li>
+            }
+        </ul>
+        <p>I am skilled at:</p>
+        <ul>
+            {skills.map((skill) => <li class="skill">{skill}</li> )}
+        </ul>
+    </body>
+    </head>
+</html>
